@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Widget Test Sayfası</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        
+        .description {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        .info-box h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .info-box p {
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .code-block code {
+            color: #9cdcfe;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #856404;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            color: #999;
+        }
+        
+        .widget-status {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #28a745;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Chat Widget Test Sayfası</h1>
+        <p class="description">
+            Bu sayfa, Next.js Chat Widget'ının embed edilmiş halini test etmek için oluşturulmuştur.
+            Sağ alt köşede widget butonunu görebilirsiniz.
+        </p>
+        
+        <div class="info-box">
+            <h2>📋 Widget Bilgileri</h2>
+            <p><strong>Durum:</strong> <span class="widget-status">Aktif</span></p>
+            <p><strong>API Endpoint:</strong> <code>http://localhost:3000/api/chat</code></p>
+            <p><strong>Widget URL:</strong> <code>http://localhost:3000/widget</code></p>
+            <p><strong>Token:</strong> <span class="highlight">Test token (geliştirme modu)</span></p>
+        </div>
+        
+        <div class="info-box">
+            <h2>💡 Nasıl Kullanılır?</h2>
+            <p>1. Sağ alt köşedeki mavi chat butonuna tıklayın</p>
+            <p>2. Açılan chat penceresine mesaj yazın</p>
+            <p>3. "Gönder" butonuna tıklayın veya Enter'a basın</p>
+            <p>4. OpenAI Assistant API'den gelen yanıtı bekleyin</p>
+        </div>
+        
+        <div class="info-box">
+            <h2>🔧 Embed Kodu</h2>
+            <p>Kendi sitenize eklemek için aşağıdaki kodu kullanın:</p>
+            <div class="code-block">
+<code>&lt;script 
+  src="http://localhost:3000/widget.js"
+  data-api-endpoint="http://localhost:3000/api/chat"
+  data-token="your-token-here"
+  data-widget-url="http://localhost:3000/widget"&gt;
+&lt;/script&gt;</code>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h2>⚠️ Önemli Notlar</h2>
+            <p>• Development modunda token kontrolü devre dışıdır (WIDGET_ALLOWED_TOKENS boşsa)</p>
+            <p>• Production'da mutlaka token belirleyin</p>
+            <p>• CORS ayarları next.config.ts içinde yapılandırılmıştır</p>
+            <p>• Rate limiting aktif: 15 soru/saat</p>
+        </div>
+        
+        <div class="footer">
+            <p>Next.js Chat Widget - Test Sayfası</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Widget sağ alt köşede görünmelidir 👇</p>
+        </div>
+    </div>
+    
+    <!-- Chat Widget Embed -->
+    <script 
+        src="http://localhost:3000/widget.js"
+        data-api-endpoint="http://localhost:3000/api/chat"
+        data-token="test-token-123"
+        data-widget-url="http://localhost:3000/widget">
+    </script>
+</body>
+</html>
+
